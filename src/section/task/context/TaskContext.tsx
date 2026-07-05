@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, ReactNode } from "react";
 import { Snackbar, Alert } from "@mui/material";
 
-import useLocalStorage from "../hooks/useLocalStorage";
+import useLocalStorage from "../../../hooks/useLocalStorage";
 import type { ITask } from "../../../types/task";
 
 interface ITaskContext {
