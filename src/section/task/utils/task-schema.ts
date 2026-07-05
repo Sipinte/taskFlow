@@ -1,5 +1,5 @@
 import * as yup from "yup";
-import { PRIORITY_OPTIONS, CATEGORY_OPTIONS } from "../../../types/task";
+import { PRIORITY_OPTIONS, CATEGORY_OPTIONS } from "../constant/task-options.ts";
 
 export const taskSchema = yup.object({
   title: yup
@@ -18,7 +18,7 @@ export const taskSchema = yup.object({
     .array()
     .of(yup.string().oneOf(CATEGORY_OPTIONS).required())
     .min(1, "Pilih minimal satu kategori")
-    .required("Kategori wajib dipilih"),
+    .required(),
 
   dueDate: yup
     .string()

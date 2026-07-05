@@ -2,11 +2,11 @@ import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Box, Typography, Chip, Button, Paper, Stack } from "@mui/material";
 
-import { useTasks } from "../section/task/context/TaskContext";
-import type { Priority } from "../types/task";
+import { useTasks } from "./context/TaskContext";
+import type { IPriority } from "../../types/task";
 
 const priorityColor = (
-  priority: Priority
+  priority: IPriority
 ): "default" | "warning" | "error" => {
   if (priority === "Tinggi") return "error";
   if (priority === "Sedang") return "warning";
@@ -15,19 +15,22 @@ const priorityColor = (
 
 const isOverdue = (dueDate?: string, done?: boolean): boolean => {
   if (!dueDate || done) return false;
+
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+
   const due = new Date(dueDate);
   due.setHours(0, 0, 0, 0);
+
   return due < today;
 };
 
-export default function TaskDetailPage() {
+export default function TaskDetailView() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { tasks, deleteTask } = useTasks();
 
-  const task = tasks.find((t) => t.id === id);
+  const task = tasks.find((task) => task.id === id);
 
   useEffect(() => {
     if (!task) {
@@ -81,10 +84,11 @@ export default function TaskDetailPage() {
           <Typography variant="overline" color="text.secondary" display="block">
             Kategori
           </Typography>
+
           {task.category && task.category.length > 0 ? (
             <Stack direction="row" spacing={1} flexWrap="wrap">
-              {task.category.map((cat) => (
-                <Chip key={cat} label={cat} variant="outlined" />
+              {task.category.map((category) => (
+                <Chip key={category} label={category} variant="outlined" />
               ))}
             </Stack>
           ) : (
@@ -96,6 +100,7 @@ export default function TaskDetailPage() {
           <Typography variant="overline" color="text.secondary" display="block">
             Deadline
           </Typography>
+
           {task.dueDate ? (
             <Stack direction="row" spacing={1} alignItems="center">
               <Typography>{task.dueDate}</Typography>
@@ -122,9 +127,11 @@ export default function TaskDetailPage() {
           >
             Edit
           </Button>
+
           <Button variant="outlined" color="error" onClick={handleDelete}>
             Hapus
           </Button>
+
           <Button variant="text" onClick={() => navigate("/")}>
             Kembali
           </Button>

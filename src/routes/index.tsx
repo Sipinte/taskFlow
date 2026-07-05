@@ -2,10 +2,10 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import DashboardLayout from "../layouts/DashboardLayout";
 
-import HomePage from "../pages/HomePage";
-import TaskFormPage from "../pages/TaskFormPage";
-import TaskDetailPage from "../pages/TaskDetailPage";
-import NotFoundPage from "../pages/NotFoundPage";
+import HomePage from "../pages/home-page";
+import TaskFormPage from "../pages/task-form-page";
+import TaskDetailPage from "../pages/task-detail-page";
+import NotFoundPage from "../pages/not-found-page";
 
 export default function AppRoutes() {
   return (

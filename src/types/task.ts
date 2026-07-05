@@ -1,50 +1,38 @@
-export type Priority =
-  | "Rendah"
-  | "Sedang"
-  | "Tinggi";
+import { TaskSchemaType } from "../section/task/utils/task-schema";
 
-export type FilterStatus =
-  | "Semua"
-  | "Aktif"
-  | "Selesai";
-
-export type Category =
-  | "Pribadi"
-  | "Kerjaan"
-  | "Belajar"
-  | "Lainnya";
+export type IPriority = | "Rendah" | "Sedang" | "Tinggi";
+export type IFilterStatus = | "Semua" | "Aktif" | "Selesai";
+export type ICategory = | "Pribadi" | "Kerjaan" | "Belajar" | "Lainnya";
 
 export interface ITask {
   id: string;
   title: string;
-  priority: Priority;
-  category: Category[];
+  priority: IPriority;
+  category: ICategory[];
   done: boolean;
   createdAt: number;
-  dueDate?: string; // property for due date
+  dueDate?: string; 
 }
 
-export interface ITaskFormInput {
-  title: string;
-  priority: Priority;
-  category: Category[];
-  dueDate?: string;
+export interface ITaskFormProps {
+  onSubmit: (values: TaskSchemaType) => void;
+  onCancel?: () => void;
+  submitLabel?: string;
+  initialValues?: TaskSchemaType;
 }
 
-// ini namanya union type, artinya
-// hanya bisa salah satu dari beberapa tipe
+export interface ITaskCounterProps {
+  filter: IFilterStatus;
+  total: number;
+  active: number;
+  done: number;
+}
 
-export const PRIORITY_OPTIONS: Priority[] = ["Rendah", "Sedang", "Tinggi"];
+export interface IFilterBarProps {
+  filter: IFilterStatus;         
+  onFilterChange: (             
+    filter: IFilterStatus
+  ) => void;                    
+}
 
-export const FILTER_STATUS_OPTIONS: FilterStatus[] = [
-  "Semua",
-  "Aktif",
-  "Selesai",
-];
 
-export const CATEGORY_OPTIONS: Category[] = [
-  "Pribadi",
-  "Kerjaan",
-  "Belajar",
-  "Lainnya",
-];

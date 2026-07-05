@@ -13,15 +13,9 @@ import {
   Box,
 } from "@mui/material";
 
-import { PRIORITY_OPTIONS, CATEGORY_OPTIONS } from "../../../types/task";
-import { taskSchema, TaskSchemaType } from "../utils/taskSchema";
-
-interface ITaskFormProps {
-  onSubmit: (values: TaskSchemaType) => void;
-  onCancel?: () => void;
-  submitLabel?: string;
-  initialValues?: TaskSchemaType;
-}
+import { ITaskFormProps } from "../../../types/task.ts";
+import { PRIORITY_OPTIONS, CATEGORY_OPTIONS } from "../constant/task-options.ts"; 
+import { taskSchema, TaskSchemaType } from "../utils/task-schema.ts";
 
 const TaskForm = ({
   onSubmit,
@@ -51,7 +45,7 @@ const TaskForm = ({
       reset();
     }
   };
-
+  
   return (
     <form onSubmit={handleSubmit(onValid)}>
       <Stack spacing={2}>
@@ -60,7 +54,6 @@ const TaskForm = ({
           {...register("title")}
           error={!!errors.title}
           helperText={errors.title?.message}
-          required
           fullWidth
         />
 
@@ -109,7 +102,7 @@ const TaskForm = ({
                 renderValue={(selected) => (
                   <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
                     {(selected as string[]).map((value) => (
-                      <Chip key={value} label={value} size="small" />
+                      <Chip key={value} label={value} size="small" color="primary" />
                     ))}
                   </Box>
                 )}

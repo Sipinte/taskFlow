@@ -1,13 +1,5 @@
-// section/task/components/TaskCounter.tsx
 import { Typography } from "@mui/material";
-import type { FilterStatus } from "../../../types/task";
-
-interface ITaskCounterProps {
-  filter: FilterStatus;
-  total: number;
-  active: number;
-  done: number;
-}
+import { ITaskCounterProps } from "../../../types/task";
 
 const TaskCounter = ({ filter, total, active, done }: ITaskCounterProps) => {
   const renderCounter = () => {

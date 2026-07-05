@@ -2,23 +2,22 @@ import { useEffect } from "react";
 import { Paper, Typography } from "@mui/material";
 import { useNavigate, useParams } from "react-router-dom";
 
-import TaskForm from "../section/task/components/TaskForm";
-import type { TaskSchemaType } from "../section/task/utils/taskSchema";
-import { useTasks } from "../section/task/context/TaskContext";
+import TaskForm from "./components/task-form";
+import type { TaskSchemaType } from "./utils/task-schema";
+import { useTasks } from "./context/TaskContext";
+import type { ITask } from "../../types/task";
 
-import type { ITask } from "../types/task";
-
-export default function TaskFormPage() {
+export default function TaskFormView() {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const { tasks, addTask, updateTask } = useTasks();
 
-  const isEditMode = Boolean(id);
+  const isEditMode = !!id;
+
   const existingTask = isEditMode
-    ? tasks.find((t) => t.id === id)
+    ? tasks.find((task) => task.id === id)
     : undefined;
 
-  // Kalau mode edit tapi id tidak ditemukan, redirect ke 404
   useEffect(() => {
     if (isEditMode && !existingTask) {
       navigate("/404", { replace: true });
@@ -42,8 +41,10 @@ export default function TaskFormPage() {
         createdAt: Date.now(),
         dueDate: values.dueDate,
       };
+
       addTask(newTask);
     }
+
     navigate("/");
   };
 
